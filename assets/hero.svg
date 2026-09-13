@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="432" viewBox="0 0 1280 432" role="img" aria-labelledby="title desc">
+<title id="title">Agent Workbench</title><desc id="desc">Four focused roles, one reviewable result. Research gathers evidence, Systems maps dependencies, Design makes it clear, and Critic challenges the result.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10172d"/><stop offset="1" stop-color="#1a2841"/></linearGradient><linearGradient id="accent"><stop stop-color="#a5b4fc"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs>
+<rect width="1280" height="432" rx="24" fill="url(#bg)"/>
+<circle cx="1130" cy="-20" r="270" fill="#6673ff" opacity=".07"/><circle cx="1100" cy="445" r="260" fill="#2dd4bf" opacity=".05"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<rect x="48" y="48" width="206" height="30" rx="15" fill="#263452"/><text x="151" y="68" fill="#c7d2fe" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="1.6">THE OPEN STARTER KIT</text>
+<text x="48" y="151" fill="#f8fafc" font-size="55" font-weight="750" letter-spacing="-1.8">Agent Workbench</text>
+<text x="48" y="205" fill="url(#accent)" font-size="32" font-weight="650">Four roles. One reviewable result.</text>
+<text x="48" y="255" fill="#c0cadc" font-size="19">Ready-made Grok Bots. Bounded task routing.</text>
+<text x="48" y="284" fill="#c0cadc" font-size="19">Clear handoffs. Evidence before acceptance.</text>
+<g font-size="13" fill="#d4def0"><rect x="48" y="339" width="110" height="33" rx="8" fill="#263452"/><text x="103" y="361" text-anchor="middle">MIT licensed</text><rect x="170" y="339" width="139" height="33" rx="8" fill="#263452"/><text x="239" y="361" text-anchor="middle">Zero dependencies</text><rect x="321" y="339" width="124" height="33" rx="8" fill="#263452"/><text x="383" y="361" text-anchor="middle">Your own models</text></g>
+<g stroke="#39465e" stroke-width="1"><rect x="772" y="48" width="454" height="72" rx="13" fill="#202d46"/><rect x="772" y="136" width="454" height="72" rx="13" fill="#202d46"/><rect x="772" y="224" width="454" height="72" rx="13" fill="#202d46"/><rect x="772" y="312" width="454" height="72" rx="13" fill="#202d46"/></g>
+<g font-size="13" font-weight="700" text-anchor="middle"><circle cx="809" cy="84" r="18" fill="#99b9ff"/><text x="809" y="89" fill="#16264d">01</text><circle cx="809" cy="172" r="18" fill="#6ee7cd"/><text x="809" y="177" fill="#123e37">02</text><circle cx="809" cy="260" r="18" fill="#c4b5fd"/><text x="809" y="265" fill="#392b63">03</text><circle cx="809" cy="348" r="18" fill="#fcd38d"/><text x="809" y="353" fill="#583c15">04</text></g>
+<g fill="#f1f5f9" font-size="19" font-weight="700"><text x="845" y="79">Research</text><text x="845" y="167">Systems</text><text x="845" y="255">Design</text><text x="845" y="343">Critic</text></g>
+<g fill="#b9c6db" font-size="15"><text x="845" y="101">Find evidence. Keep the source.</text><text x="845" y="189">Connect dependencies. Expose gaps.</text><text x="845" y="277">Make the outcome clear and usable.</text><text x="845" y="365">Challenge the claim. Improve the result.</text></g>
+</g></svg>

@@ -1,0 +1,13 @@
+Agent Workbench is an independent community project.
+
+The bounded task runtime is adapted from an MIT-licensed project workspace.
+The upstream MIT copyright notice is retained in LICENSE. New packaging,
+documentation, examples, illustrations and neutral role profiles are provided
+under the same license. No third-party prompt collection is bundled.
+
+Grok Bot and Cursor are names of their respective providers. This project is
+not affiliated with or endorsed by those providers. Access, availability,
+pricing and template-sharing terms are determined by the provider.
+
+Model capability labels in this package are configuration slots, not model
+products, credentials or claims that a model is available on your account.

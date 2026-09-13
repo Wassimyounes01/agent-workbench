@@ -1,0 +1,27 @@
+{
+  "schema": "agent-workbench-route-input-v1",
+  "requestId": "public-code-example",
+  "roleId": "workbench-systems",
+  "objective": "Prepare a bounded code inspection packet.",
+  "inputClass": "public",
+  "workType": "code",
+  "globalPause": false,
+  "externalBusy": false,
+  "readiness": {
+    "observedAt": "2026-09-13T12:00:00.000Z",
+    "now": "2026-09-13T12:01:00.000Z",
+    "appReady": false,
+    "quota": "unknown",
+    "humanStartedOnly": "unknown"
+  },
+  "sources": [],
+  "selection": {
+    "complexity": "medium",
+    "deterministic": false,
+    "priorFailures": 0,
+    "accountSlots": {
+      "external": { "state": "ready", "busy": false, "capabilities": ["external-worker"] },
+      "native": { "state": "ready", "running": 0, "capacity": 2, "capabilities": ["lead-reviewer", "native-analyst", "native-coder"] }
+    }
+  }
+}

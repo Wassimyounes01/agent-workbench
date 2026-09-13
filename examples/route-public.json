@@ -1,0 +1,27 @@
+{
+  "schema": "agent-workbench-route-input-v1",
+  "requestId": "public-research-example",
+  "roleId": "workbench-research",
+  "objective": "Check the public release page and return evidence candidates.",
+  "inputClass": "public",
+  "workType": "research",
+  "globalPause": false,
+  "externalBusy": false,
+  "readiness": {
+    "observedAt": "2026-09-13T12:00:00.000Z",
+    "now": "2026-09-13T12:01:00.000Z",
+    "appReady": true,
+    "quota": "ready",
+    "humanStartedOnly": true
+  },
+  "sources": ["https://github.com/example/project"],
+  "selection": {
+    "complexity": "small",
+    "deterministic": false,
+    "priorFailures": 0,
+    "accountSlots": {
+      "external": { "state": "ready", "busy": false, "capabilities": ["external-worker"] },
+      "native": { "state": "ready", "running": 0, "capacity": 2, "capabilities": ["lead-reviewer", "native-analyst", "native-coder", "native-small"] }
+    }
+  }
+}

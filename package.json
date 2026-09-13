@@ -1,0 +1,31 @@
+{
+  "name": "agent-workbench",
+  "version": "1.0.0",
+  "description": "A bounded, transport-neutral agent routing and team coordination core",
+  "type": "commonjs",
+  "main": "lib/index.cjs",
+  "bin": {
+    "agent-workbench": "bin/workbench.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=tap test/*.test.cjs",
+    "demo": "node examples/demo.cjs"
+  },
+  "files": [
+    "lib",
+    "bin",
+    "test",
+    "examples",
+    "assets",
+    "README.md",
+    "docs",
+    "bots",
+    "prompts",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "license": "MIT"
+}

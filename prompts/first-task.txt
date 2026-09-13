@@ -1,0 +1,14 @@
+This is one public-source team task for my Agent Workbench group. Start only after I replace the two source placeholders below with exact public documentation URLs.
+
+Task ID: workbench-first-task-001
+Outcome: a clear four-step quickstart for the documented product, at most 150 words, plus one corrected weak claim or explicitly stated coverage gap.
+Sources: [PUBLIC_DOCUMENTATION_URL_1], [PUBLIC_DOCUMENTATION_URL_2]
+Acceptance: cite factual product claims to these sources; separate observations from suggestions; expose prerequisites; no invented price, performance or savings claim; return a candidate for independent review.
+
+One current owner:
+1. Workbench Research: read the supplied sources, post three facts and one caveat to this group, then invoke only Workbench Systems with this entire task and your concise delta.
+2. Workbench Systems: map prerequisites and failure cases; publish your group delta first, then invoke only Workbench Design with the full task and accumulated concise deltas.
+3. Workbench Design: write the four-step draft; publish your group delta first, then invoke only Workbench Critic with the full task and concise deltas.
+4. Workbench Critic: challenge one weak claim, return the corrected candidate with citations and limitations in this group, then stop without any peer reply.
+
+Budget: four role stages, three peer handoffs, ten minutes from the first dispatch. The coordinator is outside the group. Every sender stops messaging after invoking its next peer. No acknowledgment loops, duplicate dispatches, extra sources, private files, form submissions, customer messages, purchases, deployment, new Bots or schedules. If blocked, report the real limitation and stop. These are coordinator instructions; they do not create product-level enforcement or isolation.

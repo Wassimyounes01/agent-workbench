@@ -1,0 +1,61 @@
+{
+  "schema": "agent-workbench-public-templates-v1",
+  "version": "1.0.0",
+  "verifiedAt": "2026-09-13T06:02:33.363Z",
+  "requiresRecipientAccount": true,
+  "recipientCloneTested": false,
+  "bots": [
+    {
+      "id": "research",
+      "name": "Workbench Research",
+      "url": "https://x.ai/bot/6SgIaeo7NYBGrKGPRoTwE",
+      "descriptionSha256": "a202f18832ee26fb8e5398e317757d633fa3e404bbedc61cc0566a8eed4acffc",
+      "included": {
+        "memory": [],
+        "skills": [],
+        "routines": [],
+        "plugins": [],
+        "attachments": []
+      }
+    },
+    {
+      "id": "systems",
+      "name": "Workbench Systems",
+      "url": "https://x.ai/bot/kcMHwterc33F-1FjGGnP3",
+      "descriptionSha256": "3a2215bedf7bde54e78d492ed6d023ff222c7a1f65bfb5f621a46aad5bf479bc",
+      "included": {
+        "memory": [],
+        "skills": [],
+        "routines": [],
+        "plugins": [],
+        "attachments": []
+      }
+    },
+    {
+      "id": "design",
+      "name": "Workbench Design",
+      "url": "https://x.ai/bot/wbLs8l_Xpej3rH9ewWycd",
+      "descriptionSha256": "9a49e10f64c7e0c05eef48a5de8233a14da95073cdf2e8458958fbe006e2d0b0",
+      "included": {
+        "memory": [],
+        "skills": [],
+        "routines": [],
+        "plugins": [],
+        "attachments": []
+      }
+    },
+    {
+      "id": "critic",
+      "name": "Workbench Critic",
+      "url": "https://x.ai/bot/WccXiAjk8dxdQvLtPqpAA",
+      "descriptionSha256": "845257c2bf8561ccb7d045165f0633e0c46fd43383766cb928b0c9378f66e7b6",
+      "included": {
+        "memory": [],
+        "skills": [],
+        "routines": [],
+        "plugins": [],
+        "attachments": []
+      }
+    }
+  ]
+}
