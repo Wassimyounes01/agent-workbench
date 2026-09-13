@@ -1,0 +1,120 @@
+{
+  "schema": "agent-workbench-plan-input-v1",
+  "teamId": "release-readiness-lab",
+  "now": "2026-09-13T12:00:00.000Z",
+  "deadlineAt": "2026-09-13T12:25:00.000Z",
+  "maxTurns": 24,
+  "maxPeerHops": 3,
+  "sourceBindings": [
+    {
+      "id": "release-requirements",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "acceptance": [
+    "Every candidate names its input evidence and passes its task checks.",
+    "A coordinator-attested lead review accompanies each accepted candidate.",
+    "Changed upstream work invalidates affected descendants; independent branches survive."
+  ],
+  "tasks": [
+    {
+      "id": "requirements",
+      "ownerRoleId": "workbench-research",
+      "objective": "Define a versioned release contract with deliverables and checks.",
+      "dependsOn": []
+    },
+    {
+      "id": "api-contract",
+      "ownerRoleId": "workbench-systems",
+      "objective": "Define interfaces and compatible error behavior.",
+      "dependsOn": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "data-contract",
+      "ownerRoleId": "workbench-systems",
+      "objective": "Define schema invariants and integrity checks.",
+      "dependsOn": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "interaction-plan",
+      "ownerRoleId": "workbench-design",
+      "objective": "Define a readable operator report with meaningful status distinctions.",
+      "dependsOn": [
+        "requirements"
+      ]
+    },
+    {
+      "id": "backend",
+      "ownerRoleId": "workbench-systems",
+      "objective": "Produce a backend candidate aligned to both contracts.",
+      "dependsOn": [
+        "api-contract",
+        "data-contract"
+      ]
+    },
+    {
+      "id": "frontend",
+      "ownerRoleId": "workbench-design",
+      "objective": "Produce an operator interface candidate with accessible status labels.",
+      "dependsOn": [
+        "api-contract",
+        "interaction-plan"
+      ]
+    },
+    {
+      "id": "security",
+      "ownerRoleId": "workbench-critic",
+      "objective": "Challenge state, source and replay boundaries.",
+      "dependsOn": [
+        "backend"
+      ]
+    },
+    {
+      "id": "integration",
+      "ownerRoleId": "workbench-systems",
+      "objective": "Check compatibility across the two implementation branches.",
+      "dependsOn": [
+        "backend",
+        "frontend"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "ownerRoleId": "workbench-design",
+      "objective": "Check report labeling, readable status and diagnostic clarity.",
+      "dependsOn": [
+        "frontend"
+      ]
+    },
+    {
+      "id": "performance",
+      "ownerRoleId": "workbench-systems",
+      "objective": "Measure bounded coordination payloads and scheduling overhead.",
+      "dependsOn": [
+        "integration"
+      ]
+    },
+    {
+      "id": "documentation",
+      "ownerRoleId": "workbench-research",
+      "objective": "Explain validated behavior, evidence and remaining integration limitations.",
+      "dependsOn": [
+        "security",
+        "accessibility"
+      ]
+    },
+    {
+      "id": "release-review",
+      "ownerRoleId": "workbench-critic",
+      "objective": "Verify all branch evidence and issue a local release-readiness report.",
+      "dependsOn": [
+        "performance",
+        "documentation"
+      ]
+    }
+  ]
+}

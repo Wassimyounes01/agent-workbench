@@ -19,6 +19,18 @@ Use it when a task needs several perspectives and you want to see who did what, 
 
 ## Start here
 
+### New in 2.0: recover, then prove it
+
+Run a **12-stage release-readiness lab** with parallel branches, failed workers, a rejected candidate, an upstream correction and a serialized restart:
+
+```sh
+npm run lab
+```
+
+The lab rebuilds nine affected tasks while preserving three independent ones. New controls include reviewed correction, dependency invalidation, critical-path readiness, bounded evidence briefs and checked event replay. Read [the ten improvements, fault cases and measured limits](docs/stress-lab.md).
+
+**Existing integrations:** saved team state now uses schema v2. [Review the migration instructions](docs/architecture.md#state-v2-and-migration) before upgrading. The four public Bot templates remain compatible; local runtime changes do not alter their remote permissions.
+
 ### I want the Bots
 
 Open **[the Grok Bot setup guide](docs/grok-bot-setup.md)**. Add the starter templates to your own account, or paste **[setup-team.txt](prompts/setup-team.txt)** into an existing Bot. The guide explains the group setup, an example task and the checks to make before starting a public task.
@@ -27,11 +39,12 @@ No Node.js installation is needed for the copyable Bot profiles. A Grok Bot acco
 
 ### I want the code
 
-**[Download the complete v1.0.0 kit](https://github.com/Wassimyounes01/agent-workbench/releases/download/v1.0.0/agent-workbench-v1.0.0.zip)**, extract it, and open a terminal inside the folder. With Node.js 22 or later:
+**[Download the complete v2.0.0 kit](https://github.com/Wassimyounes01/agent-workbench/releases/download/v2.0.0/agent-workbench-v2.0.0.zip)**, extract it, and open a terminal inside the folder. With Node.js 22 or later:
 
 ```sh
 npm test
 npm run demo
+npm run lab
 node bin/workbench.cjs team list
 ```
 
@@ -57,6 +70,8 @@ The coordinator chooses the workers and remains outside the four-Bot group. The 
 | Repeating context across disconnected chats | One task identity, named inputs and concise deltas |
 | Several agents doing the same work | Explicit ownership and dependency checks |
 | A retry accepts a late result from a failed attempt | Failed dispatch IDs stay spent |
+| Correcting an upstream result leaves stale downstream approval | A reviewed reopen clears affected candidates, reviews and running dispatches |
+| Every worker receives the full team state | A bounded brief retains the task, controls and relevant dependency evidence |
 | A polished draft is mistaken for verification | Candidate, challenge and acceptance are separate |
 | More agents are treated as more progress | Handoffs and state transitions have budgets and a stop condition |
 

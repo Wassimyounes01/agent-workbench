@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const api = require('../lib/index.cjs');
+const { fields } = require('../lib/validation.cjs');
 
 function fail(message) { const error = new Error(message); error.code = 'WORKBENCH_INPUT'; throw error; }
 function readInput(filename) {
@@ -16,13 +17,22 @@ function readInput(filename) {
 }
 
 function main(argv) {
-  if (argv[0] !== 'team') fail('usage: agent-workbench team <list|route|plan|advance> [input.json]');
+  const usage = 'usage: agent-workbench team <list|route|plan|advance|validate|inspect|brief|replay> [input.json]';
+  if (argv[0] !== 'team') fail(usage);
   const command = argv[1];
   if (command === 'list' && argv.length === 2) return api.listRoles();
-  if (!['route', 'plan', 'advance'].includes(command) || argv.length !== 3) fail('usage: agent-workbench team <list|route|plan|advance> [input.json]');
+  if (!['route', 'plan', 'advance', 'validate', 'inspect', 'brief', 'replay'].includes(command) || argv.length !== 3) fail(usage);
   const input = readInput(argv[2]);
   if (command === 'route') return api.routeTask(input);
   if (command === 'plan') return api.planTeam(input);
+  if (command === 'validate') return api.validateTeam(input);
+  if (command === 'replay') return api.replayTeam(input);
+  if (command === 'inspect' || command === 'brief') {
+    const required = new Set(command === 'brief' ? ['state', 'taskId'] : ['state']);
+    const request = fields(input, 'input', new Set([...required, 'options']), required);
+    if (command === 'inspect') return api.inspectTeam(request.get('state'), request.get('options'));
+    return api.buildTaskBrief(request.get('state'), request.get('taskId'), request.get('options'));
+  }
   return api.advanceTeam(input);
 }
 

@@ -15,6 +15,10 @@ Agent Workbench has two complementary parts: editable Grok Bot instructions and 
 | `routeTask(input)` | Combines role, task, privacy, readiness and capability decisions. |
 | `planTeam(input)` | Creates a bounded dependency graph with source and acceptance fingerprints. |
 | `advanceTeam(input)` | Validates a requested state transition and returns the next immutable state. |
+| `validateTeam(state)` | Restores and validates a v2 snapshot without taking an action. |
+| `inspectTeam(state, options)` | Lists ready work by remaining critical-path length, capacity and budget, with blocking reasons. |
+| `buildTaskBrief(state, taskId, options)` | Returns complete relevant evidence and controls within a byte ceiling, or an explicit blocked result. |
+| `replayTeam(input)` | Replays up to 200 ordered events against their expected revisions and state fingerprints. |
 
 The Node module can be loaded with `require('./lib/index.cjs')`. Read [the runnable demo](../examples/demo.cjs) for complete input objects and transitions; it is the executable API example.
 
@@ -46,6 +50,38 @@ A task progresses from pending to running to a candidate and then to an accepted
 Acceptance records the coordinator's attestation and an evidence reference. The library does **not** authenticate a reviewer, open the evidence file, verify its content or prove that a model ran. `runtimeAccepted` remains false. Your executor must independently check the referenced artifact, actual test result and reviewer identity before treating the result as production-ready.
 
 The local `maxTurns` counter counts dispatches and peer-hop actions; result, failure and acceptance actions advance the revision without spending that counter. Logical role stages and provider-internal turns are different measurements. The four-role Bot prompt defaults to four stages, three peer handoffs and ten minutes. The local demo uses its own explicit dispatch/handoff budget. Neither setting constrains remote execution by itself.
+
+### State v2 and migration
+
+Version 2.0 emits `agent-workbench-team-state-v2` with an `updatedAt` timestamp. Actions cannot precede creation, move time backward or occur at/after the deadline. Restored state checks dispatch accounting, dependency acceptance and candidate/review consistency before accepting a transition. These checks detect inconsistent data; a checksum is not an authenticated signature or a trusted latest-state store.
+
+The plan and advance input schemas remain v1. **Persisted v1 snapshots are rejected.** Finish an existing v1 run using the v1 package, or create a new v2 plan from the original requirements and revalidate its evidence. Do not edit a snapshot's schema field or import old acceptance as new approval. Keep the old version and journal available for rollback. The standard plan, dispatch, result and accept calls remain usable when they pass the documented fields.
+
+Each action now has its own allowed and required fields. Failure and peer-hop actions still allow their original minimal input; if either source/criteria fingerprint is supplied, both must match. An explicit reviewer `actorRoleId` must be `lead-reviewer`, outside the worker roles. Omitting that optional field preserves the earlier coordinator-attestation API; neither form proves the reviewer's identity.
+
+### Review and correction
+
+`reject` returns a candidate for correction. `reopen` revisits a candidate or accepted candidate. `resume` returns escalated work to pending after review. Each needs current source/criteria bindings, `reason`, `reviewerCapability: "lead-reviewer"`, `coordinatorAttested: true` and `reviewEvidence: {path, sha256}`. These are references whose actual bytes and reviewer identity your executor must verify.
+
+Correction clears affected candidates, reviews and active dispatches through both dependency edges and peer-evidence consumers. Independent work remains intact. Spent dispatch IDs, failure history and consumed budgets stay spent. Late results cannot reattach to an invalidated dispatch. Changed sources or acceptance criteria require a new plan; reopening is for correction under the same contract.
+
+### Inspection, briefs and replay
+
+```js
+const { inspectTeam, buildTaskBrief, replayTeam } = require('./lib/index.cjs');
+const view = inspectTeam(state, { maxConcurrent: 3 });
+const next = view.schedule[0];
+if (next) {
+  const brief = buildTaskBrief(state, next.id, { maxBytes: 8192 });
+  // Dispatch through your own executor only after checking brief.ok.
+}
+```
+
+Inspection is advisory: it does not reserve a remote worker or lock shared state. It schedules no more than free capacity and remaining turns, and exposes unmet dependencies and exhausted limits. The byte ceiling covers the full task brief excluding only its self-referential `bytes` field. Required evidence is never silently truncated. Briefs include source/criteria identity, deadline, remaining controls, direct accepted dependencies and any peer evidence. An unmet dependency or oversized payload produces a blocked result.
+
+Replay input is `{schema:"agent-workbench-replay-input-v1", plan, events}`. Each event contains `expectedRevision`, `expectedStateFingerprint`, `now` and `action`; state is supplied by replay itself. Persist that JSON using your own storage. Reordered or mismatched events reject. A missing tail can describe an earlier valid prefix, so compare against a separately trusted final fingerprint when completeness matters. Replay supplies neither durable storage nor a cross-process transaction lock.
+
+The CLI accepts `team validate state.json`, `team replay journal.json`, `team inspect request.json` and `team brief request.json`. Inspection requests contain `{state, options?}`; brief requests contain `{state, taskId, options?}`. See [the advanced consumer](../examples/release-lab.cjs) for actual transitions and replay.
 
 ## Where the Grok Bots fit
 
