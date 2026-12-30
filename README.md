@@ -6,7 +6,19 @@
 
 **Agent Workbench is an open starter kit for coordinating focused AI teammates.** It combines four ready-made Grok Bot profiles with a small local JavaScript runtime for routing work, tracking dependencies, binding evidence and keeping review separate from execution.
 
-Use it when a task needs several perspectives and you want to see who did what, what changed and what still needs checking. Start with one Bot; use the team when the extra perspective is worth the handoff.
+Use distinct AI roles for a job that needs more than one perspective. Agent Workbench lets you rehearse how tasks depend on one another and how to recover when a reviewer finds a mistake.
+
+## When a requirement changes, whose work needs another look?
+
+A release involves an API, data rules and a user interface. If the API agreement changes after the interface was reviewed, the old review may no longer apply. The included twelve-task exercise shows how a team can revisit affected work while keeping track of earlier decisions.
+
+- **Prepare a launch** — Assign the implementation and the review to different roles. Check what each person or assistant must provide before the release can move on.
+- **Practice failure recovery** — Run a known failure through the sample workflow. Trace which steps need another review before accepting the corrected result.
+
+> [!TIP]
+> Run `npm run lab` and follow the branches in [the release walkthrough](docs/stress-lab.md).
+
+The local exercise simulates the work. Its routing decisions do not launch external assistants, build the example product or publish it.
 
 | You get | Why it helps |
 | --- | --- |
