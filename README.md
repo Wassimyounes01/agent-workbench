@@ -1,3 +1,8 @@
+> [!NOTE]
+> **Moved to `agent-pipeline`.** Keep your current installation. For updates and new issues, use the maintained project. This repository preserves the previous version and its history.
+>
+> **[Open agent-pipeline](../../../agent-pipeline/tree/main/components/workbench)** · [Download this component only](../../../agent-pipeline/releases/download/standalone-2026.12/agent-workbench.zip)
+
 <p align="center"><img src="assets/hero.svg" alt="Agent Workbench — four roles, one reviewable result" width="100%"></p>
 
 <p align="center"><a href="#start-here">Start here</a> · <a href="docs/grok-bot-setup.md">Get the Bots</a> · <a href="docs/use-cases.md">Use cases</a> · <a href="docs/architecture.md">How it works</a> · <a href="docs/white-label.md">Make it yours</a></p>
@@ -51,7 +56,7 @@ No Node.js installation is needed for the copyable Bot profiles. A Grok Bot acco
 
 ### I want the code
 
-**[Download the complete v2.0.0 kit](https://github.com/Wassimyounes01/agent-workbench/releases/download/v2.0.0/agent-workbench-v2.0.0.zip)**, extract it, and open a terminal inside the folder. With Node.js 22 or later:
+**[Download the complete v2.0.0 kit](../../releases/download/v2.0.0/agent-workbench-v2.0.0.zip)**, extract it, and open a terminal inside the folder. With Node.js 22 or later:
 
 ```sh
 npm test
